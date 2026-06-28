@@ -144,6 +144,25 @@ if "df" in st.session_state:
 
     st.subheader("🎯 Avlanacak micro-influencer'lar")
     st.caption("Skora göre sıralı — yüksek etkileşim + küçük hesap = üstte.")
+
+    with st.expander("ℹ️ Metrikler ne anlama geliyor?"):
+        st.markdown(
+            r"""
+**Etkileşim %** = içeriği gerçekten ilgi çekip çekmediğinin ölçüsü:
+
+$$\text{Etkileşim \%} = \frac{\text{ort. beğeni} + \text{yorum} + \text{paylaşım}}{\text{ort. izlenme}} \times 100$$
+
+Yani bir videoyu izleyen **100 kişiden kaçı tepki vermiş**.
+Kaba kıyas: **%1–3 normal · %3–6 iyi · %6+ çok iyi**.
+Takipçiye göre değil izlenmeye göre bakarız — böylece *az takipçili ama içeriği patlayan*
+kişiyi yakalarız.
+
+**Reach (izlenme/takipçi)** = içeriğin takipçi kitlesini ne kadar aştığı. >1 ise viral eğilim var.
+
+**Skor** = etkileşim %'sine ek olarak "küçük hesap bonusu" + reach oranını katar;
+~10K takipçideki micro-influencer'ları üste taşır. (Skor ≠ ham etkileşim %.)
+            """
+        )
     st.dataframe(
         filtered,
         use_container_width=True,
